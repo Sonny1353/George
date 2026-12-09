@@ -22,7 +22,7 @@ Read `docs/BUILD_BRIEF.md` at the start of every session.
 
 Building and installing on real phones needs an Expo account and, for iPhone, an Apple Developer account. Neither has been created (brief section 6: legal entity is still open).
 
-1. Decide which entity owns the Expo account and Apple/Google developer accounts.
+1. ~~Decide which entity owns the accounts.~~ Decided 2026-12-09: James personally for now, moved to the company later.
 2. Create a free Expo account at expo.dev, then on a computer in this repo:
    `npm install`, `npx eas-cli@latest login`, `npx eas-cli@latest init` (links the project; adds `extra.eas.projectId` to `app.json`, commit that).
 3. Android: `npx eas-cli@latest build --profile development --platform android`, open the link on the Android phone, install the APK.
@@ -36,7 +36,7 @@ EAS free tier includes a limited number of cloud builds per month; check current
 ## Open questions
 
 - **2013 logo raster** (`assets/brand/George_logo_2013.png`) is not in the repo yet. Needed to redraw the bow-tie "G" as SVG for icon and splash. Original Illustrator exports from James would be even better. Until then, the app uses Expo's default icon and splash.
-- **Legal entity** for Expo, Apple and Google accounts.
+- **Moving accounts to the company** once it exists (Apple individual → organization transfer, Expo project transfer).
 - **Final bundle ID**: placeholder `com.georgeportraits.app`; confirm before first store upload.
 - **Headline serif font**: needs choosing (should be close to the logo); currently the system serif.
 - **iPad**: set to iPhone only for v1. Say if you want iPad support.
