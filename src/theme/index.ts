@@ -4,8 +4,8 @@ export const colors = {
   white: '#FFFFFF',
   navy: '#14213D',
   offWhite: '#F7F4EE',
-  // Accent for "aligned" / success. Muted green; tune once we see it on device.
-  success: '#5E8C61',
+  // Accent for "aligned" / success (approved mockups v1).
+  success: '#5E9C76',
   textMuted: '#5A5A5A',
 } as const;
 
