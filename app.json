@@ -15,7 +15,10 @@
     },
     "ios": {
       "bundleIdentifier": "com.georgeportraits.app",
-      "supportsTablet": false
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSCameraUsageDescription": "George uses the front camera to take your portrait. Photos stay on your phone."
+      }
     },
     "android": {
       "package": "com.georgeportraits.app",
@@ -25,10 +28,18 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.CAMERA"
+      ],
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "plugins": [
-      "expo-dev-client"
+      "expo-dev-client",
+      "expo-router",
+      "expo-image"
     ],
     "extra": {
       "eas": {

@@ -13,10 +13,20 @@ Read `docs/BUILD_BRIEF.md` at the start of every session.
 - Placeholder home screen showing the wordmark, tagline and greeting.
 - Type-check passes (`npx tsc --noEmit`).
 
+### Milestone 1a: Camera and coaching (code side, 2026-12-09, awaiting on-phone test)
+- Navigation moved to Expo Router (`src/app/`): Welcome (simple) → Camera → Review → Light (placeholder for 1b).
+- Camera: `react-native-vision-camera` 5.2.5 (Nitro) + `react-native-vision-camera-face-detector` 2.1.0 (ML Kit on both platforms). Front camera, oval guide with dimmed surround and dashed shoulder line; oval turns green when aligned.
+- Coaching logic is pure TypeScript in `src/camera/coaching.ts` (all thresholds in `TUNING`), with tests (`npm test`). Cues: no face, someone else in frame, closer/back up, move left/right, raise/lower phone, straighten head, look at the lens, better light.
+- `src/camera/useCoach.ts` smooths the jitter: a cue must hold ~0.6 s before it's shown, George waits ~2 s between lines and repeats a stuck cue every ~7 s. Aligned for 1 s → "Perfect. Hold still..." and a 3-2-1 countdown (cancels if the face drifts), then capture with a light haptic.
+- Light check reads the camera's auto-exposure (ISO × shutter time); very dim scenes trigger "Let's find better light". Backlighting is not detected yet (needs pixel analysis; revisit in 1b).
+- Mute toggle (captions always on), manual shutter, Auto/Manual toggle, up to 3 shots with dots and thumbnail, Review screen with "George's pick" (best-aligned shot), Take another / Start over.
+- Camera permission screen in George's voice; Android RECORD_AUDIO blocked (we never record sound).
+
 ## Next
 
-1. **James:** Phase 0 device step (see "What James needs to do" below).
-2. Milestone 1a: camera screen with oval guide, face detection, George's coaching and auto-capture.
+1. **James:** try the 1a Android build on a phone and report how the coaching feels.
+2. Tune `TUNING` / `COACH_TIMING` from that feedback (especially the oval size and left/right direction).
+3. Milestone 1b: lighting correction and the "George's touch" slider.
 
 ## What James needs to do to finish Phase 0
 
@@ -40,3 +50,5 @@ EAS free tier includes a limited number of cloud builds per month; check current
 - **Final bundle ID**: placeholder `com.georgeportraits.app`; confirm before first store upload.
 - **Headline serif font**: needs choosing (should be close to the logo); currently the system serif.
 - **iPad**: set to iPhone only for v1. Say if you want iPad support.
+- **Selfie mirroring**: the saved photo is whatever the camera returns (often un-mirrored, unlike the preview). Decide after seeing it on device.
+- **George's voice** uses the phone's built-in British English voice (`en-GB`); quality varies by phone.
