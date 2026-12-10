@@ -27,6 +27,14 @@
       },
       "predictiveBackGestureEnabled": false
     },
-    "plugins": ["expo-dev-client"]
+    "plugins": [
+      "expo-dev-client"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "df33429d-9a38-477f-8c10-d005f7087458"
+      }
+    },
+    "owner": "sonny1353s-team"
   }
 }

@@ -33,10 +33,16 @@ Building and installing on real phones needs an Expo account and, for iPhone, an
 
 EAS free tier includes a limited number of cloud builds per month; check current limits before relying on it.
 
+## Status 2026-12-09
+
+- Expo account owned by James personally (account `sonny1353s-team`); project `@sonny1353s-team/george-portraits` linked (projectId in `app.json`).
+- First Android **preview** APK built on EAS (free queue took about an hour): build b612baed-fbb6-499c-9b68-5b9cf9d2ff18. Waiting on James to install it on his Android phone.
+- Still to do for Phase 0: iPhone (needs Apple Developer membership), and an Android development build when we start Phase 1a.
+
 ## Open questions
 
 - **2013 logo raster** (`assets/brand/George_logo_2013.png`) is not in the repo yet. Needed to redraw the bow-tie "G" as SVG for icon and splash. Original Illustrator exports from James would be even better. Until then, the app uses Expo's default icon and splash.
-- **Legal entity** for Expo, Apple and Google accounts.
+- **Legal entity**: accounts are in James's own name for now; move to the company later.
 - **Final bundle ID**: placeholder `com.georgeportraits.app`; confirm before first store upload.
 - **Headline serif font**: needs choosing (should be close to the logo); currently the system serif.
 - **iPad**: set to iPhone only for v1. Say if you want iPad support.
